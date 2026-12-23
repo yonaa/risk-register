@@ -35,7 +35,7 @@ function confirmReset() {
       <input
         v-model="includeConfig"
         type="checkbox"
-        class="w-auto mt-[3px]"
+        class="mt-[-2px]"
       >
       <span class="sm">{{ translate('resetCfg') }}</span>
     </label>

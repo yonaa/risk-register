@@ -20,7 +20,7 @@ const { registerState } = storeToRefs(riskStore)
 
 const visibleRisks = computed(() => filteredRisks())
 
-const levelColor = (score: number) => riskLevel(score).c
+const levelColor = (score: number) => riskLevel(score).t
 const scorePercent = (score: number) => (score / 25) * 100
 </script>
 
@@ -59,9 +59,9 @@ const scorePercent = (score: number) => (score / 25) * 100
             <LevelBadge :score="riskAppetite(risk)" /> <span class="dim sm">≤ {{ riskAppetite(risk) }}</span>
           </td>
           <td>
-            <div class="relative h-[20px] bg-el2">
+            <div class="relative h-[20px] bg-el2 rounded-chart">
               <i
-                class="absolute left-0 top-0 bottom-0 bg-[var(--acc)]"
+                class="absolute left-0 top-0 bottom-0 bg-[var(--acc)] rounded-chart"
                 :style="{ width: scorePercent(riskAppetite(risk)) + '%' }"
               ></i>
               <b

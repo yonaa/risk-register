@@ -84,7 +84,7 @@ export const STATUS_COLORS: Record<string, string> = { Normal: 'var(--ok)', Warn
 export const APPROVAL_COLORS: Record<string, string> = {
   Draft: 'var(--dim)',
   Submitted: 'var(--warn)',
-  Reviewed: 'var(--pri)',
+  Reviewed: 'var(--pri-s)',
   Approved: 'var(--ok)',
   Returned: 'var(--err)',
 }

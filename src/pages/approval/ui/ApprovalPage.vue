@@ -89,7 +89,7 @@ function confirmReturn(note: string) {
       <div
         v-for="risk in risksInColumn(column)"
         :key="risk.code"
-        class="border border-solid border-bd p-[10px] mb-2"
+        class="bg-bg rounded-control p-[12px] mb-2"
       >
         <div class="flex gap-2 items-center">
           <span

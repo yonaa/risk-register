@@ -17,7 +17,7 @@ function btrRangeText(impactLevel: number) {
     return '> 0.8'
   }
 
-  return (impactLevel - 1) * 0.2 + '–' + (impactLevel * 0.2).toFixed(1)
+  return ((impactLevel - 1) * 0.2).toFixed(1) + '–' + (impactLevel * 0.2).toFixed(1)
 }
 </script>
 

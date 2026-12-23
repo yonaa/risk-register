@@ -111,7 +111,7 @@ function monthCellClass(action: any, planned: any, monthIndex: number) {
                   v-for="(monthName, monthIndex) in monthNames"
                   :key="monthIndex"
                   class="sm text-center"
-                  :class="{ 'text-[var(--pink)]': monthIndex === registerState.period }"
+                  :class="{ 'text-pri': monthIndex === registerState.period }"
                 >{{ monthName }}</span>
               </div>
             </th>

@@ -54,10 +54,10 @@ export const inherentScore = (risk: any) => risk.P * highestImpact(risk)
 
 export const residualScore = (risk: any) => risk.rP * risk.rI
 
-/** Level bands per standard: [max score, colour, EN, ID]. */
+/** Level bands per standard: [max score, colour token, EN, ID]. */
 export const LEVEL_BANDS: Record<string, [number, string, string, string][]> = {
-  iso: [[3, '#00dc82', 'Low', 'Rendah'], [6, '#facc15', 'Medium', 'Sedang'], [12, '#f58020', 'High', 'Tinggi'], [25, '#f87171', 'Very high', 'Sangat tinggi']],
-  five: [[3, '#00dc82', 'Low', 'Rendah'], [5, '#84cc16', 'Low to moderate', 'Rendah ke menengah'], [9, '#facc15', 'Moderate', 'Menengah'], [14, '#f58020', 'Moderate to high', 'Menengah ke tinggi'], [25, '#f87171', 'High', 'Tinggi']],
+  iso: [[3, 'var(--lv-low)', 'Low', 'Rendah'], [6, 'var(--lv-med)', 'Medium', 'Sedang'], [12, 'var(--lv-high)', 'High', 'Tinggi'], [25, 'var(--lv-vh)', 'Very high', 'Sangat tinggi']],
+  five: [[3, 'var(--lv-low)', 'Low', 'Rendah'], [5, 'var(--lv-ltm)', 'Low to moderate', 'Rendah ke menengah'], [9, 'var(--lv-med)', 'Moderate', 'Menengah'], [14, 'var(--lv-high)', 'Moderate to high', 'Menengah ke tinggi'], [25, 'var(--lv-vh)', 'High', 'Tinggi']],
 }
 
 /** Every score a 5×5 matrix can produce. */
@@ -72,13 +72,13 @@ export const bandLowerBound = (bands: any[], bandIndex: number) => {
   return POSSIBLE_SCORES.find((score) => score > bands[bandIndex - 1][0])
 }
 
-/** Level of a score: i band index, c colour, n name. */
+/** Level of a score: i band index, c fill colour, t text colour, n name. */
 export const riskLevel = (score: number) => {
   const bands = LEVEL_BANDS[registerState.std]
   const bandIndex = bands.findIndex((band) => score <= band[0])
   const band = bands[bandIndex]
 
-  return { i: bandIndex, c: band[1], n: registerState.lang === 'id' ? band[3] : band[2] }
+  return { i: bandIndex, c: band[1], t: band[1].replace(')', '-t)'), n: registerState.lang === 'id' ? band[3] : band[2] }
 }
 
 /** Appetite of one risk: its own target or the category default. */

@@ -9,5 +9,5 @@ const level = computed(() => riskLevel(props.score))
 </script>
 
 <template>
-  <span class="sc" :style="{ borderColor: level.c, background: level.c + '26' }">{{ score }}</span>
+  <span class="sc" :style="{ '--c': level.c }">{{ score }}</span>
 </template>

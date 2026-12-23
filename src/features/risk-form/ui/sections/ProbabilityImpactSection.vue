@@ -51,7 +51,7 @@ function setDimensionImpact(dimensionId: string, event: Event) {
 
 <template>
   <div class="card mb-[14px]">
-    <h2><span class="text-[var(--pink)]">5a</span> {{ translate('prob') }} (P)</h2>
+    <h2><span class="text-pri">5a</span> {{ translate('prob') }} (P)</h2>
 
     <div class="lv">
       <button
@@ -84,7 +84,7 @@ function setDimensionImpact(dimensionId: string, event: Event) {
   </div>
 
   <div class="card">
-    <h2><span class="text-[var(--pink)]">5b</span> {{ translate('impact') }} (I)</h2>
+    <h2><span class="text-pri">5b</span> {{ translate('impact') }} (I)</h2>
     <p class="sm dim">{{ translate('dims') }} BTR = {{ formatRupiahShort(toleranceLimit()) }}</p>
 
     <div class="scroll">

@@ -91,7 +91,7 @@ function addUser() {
           <td>
             <span
               v-if="user.id === registerState.actas"
-              class="badge text-[var(--pink)]"
+              class="badge text-[var(--pri-s)]"
             >{{ translate('actas') }}</span>
             <AppButton
               v-else

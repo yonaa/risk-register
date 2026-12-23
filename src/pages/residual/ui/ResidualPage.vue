@@ -47,12 +47,12 @@ const scorePercent = (score: number) => (score / 25) * 100
         class="grid grid-cols-[60px_minmax(0,1fr)_110px] gap-[10px] items-center my-[8px]"
       >
         <span class="code">{{ risk.code }}</span>
-        <div class="relative h-[18px] bg-el2">
+        <div class="relative h-[18px] bg-el2 rounded-chart overflow-hidden">
           <i
             class="absolute left-0 top-0 bottom-0"
             :style="{
               width: scorePercent(inherentScore(risk)) + '%',
-              background: riskLevel(inherentScore(risk)).c + '55',
+              background: `color-mix(in srgb,${riskLevel(inherentScore(risk)).c} 33%,transparent)`,
             }"
           ></i>
           <i

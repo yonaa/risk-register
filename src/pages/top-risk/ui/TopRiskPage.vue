@@ -34,7 +34,7 @@ function scoreRows(risk: any) {
   return [
     { n: translate('inh'), seg: [{ v: inherentScore(risk), c: riskLevel(inherentScore(risk)).c }] },
     { n: translate('res'), seg: [{ v: residualScore(risk), c: riskLevel(residualScore(risk)).c }] },
-    { n: translate('appLimit'), seg: [{ v: riskAppetite(risk), c: 'var(--bd2)' }] },
+    { n: translate('appLimit'), seg: [{ v: riskAppetite(risk), c: 'var(--mut)' }] },
   ]
 }
 </script>
@@ -52,7 +52,7 @@ function scoreRows(risk: any) {
     :key="risk.code"
     class="card mb-[12px] grid grid-cols-[48px_minmax(0,1fr)_auto] gap-[16px] items-center"
   >
-    <div class="big text-[var(--pink)]">{{ rankIndex + 1 }}</div>
+    <div class="big text-pri">{{ rankIndex + 1 }}</div>
     <div>
       <span
         class="code cursor-pointer"

@@ -101,10 +101,9 @@ watch(risk, (openRisk) => {
             v-for="(section, sectionIndex) in EXCEL_SECTIONS"
             :key="section.anchor"
             href="javascript:void 0"
-            :style="{ borderColor: section.background }"
             @click="jumpToSection(section.anchor)"
           >
-            <i :style="{ background: section.background }"></i>{{ sectionIndex + 1 }} {{ pickLanguage(section.label) }}
+            <i :style="{ background: section.color }"></i>{{ sectionIndex + 1 }} {{ pickLanguage(section.label) }}
           </a>
         </nav>
 

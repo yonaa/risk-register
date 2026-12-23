@@ -19,7 +19,7 @@ defineProps<{
     :id="section.anchor"
     class="xs"
   >
-    <h3 :style="{ background: section.background, color: section.color }">
+    <h3 :style="{ '--c': section.color }">
       {{ sectionIndex + 1 }} · {{ pickLanguage(section.label) }}
     </h3>
 

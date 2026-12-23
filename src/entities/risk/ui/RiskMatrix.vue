@@ -98,7 +98,7 @@ const filteredRisks = computed(() => {
           v-if="risksInCell"
           type="button"
           class="c"
-          :class="{ dk: shadeStep(countOf(probability, impact)) >= 2, sel: isFilterCell(probability, impact) }"
+          :class="{ dk: shadeStep(countOf(probability, impact)) >= 3, sel: isFilterCell(probability, impact) }"
           :style="{ '--lc': riskLevel(probability * impact).c, '--op': SHADE_OPACITY[shadeStep(countOf(probability, impact))] + '%' }"
           :aria-pressed="isFilterCell(probability, impact)"
           :aria-label="`P${probability} × I${impact} · ${riskLevel(probability * impact).n} · ${cellTitle(countOf(probability, impact)) || 0}`"

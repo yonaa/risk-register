@@ -99,7 +99,7 @@ function impactRangeText(impactIndex: number) {
         >
       </label>
       <p class="mut sm">{{ translate('btrV') }}</p>
-      <div class="big text-[var(--pink)]">{{ formatRupiahFull(toleranceLimit()) }}</div>
+      <div class="big text-pri">{{ formatRupiahFull(toleranceLimit()) }}</div>
       <div class="sm dim">{{ formatRupiahFull(registerState.revenue) }} × {{ registerState.btrPct }}%</div>
     </div>
 

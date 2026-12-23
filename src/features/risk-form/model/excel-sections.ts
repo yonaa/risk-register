@@ -1,6 +1,6 @@
 export interface ExcelSectionDefinition {
   anchor: string
-  background: string
+  /** Colour token of the section tint and dot. */
   color: string
   /** "English|Indonesia", read with pickLanguage(). */
   label: string
@@ -8,10 +8,10 @@ export interface ExcelSectionDefinition {
 
 /** Sections of the Excel risk popup, in input order. */
 export const EXCEL_SECTIONS: ExcelSectionDefinition[] = [
-  { anchor: 'xi', background: '#d4d4d8', color: '#1b2433', label: 'Risk identification|Identifikasi risiko' },
-  { anchor: 'xa', background: '#c2410c', color: '#fff', label: 'Risk analysis · inherent|Analisis risiko · inheren' },
-  { anchor: 'xo', background: '#a5b4fc', color: '#0d2233', label: 'Risk owner|Pemilik risiko' },
-  { anchor: 'xe', background: '#fdba74', color: '#2b2205', label: 'Evaluation & treatment plan|Evaluasi & rencana penanganan' },
-  { anchor: 'xr', background: '#86efac', color: '#0c2410', label: 'Risk analysis · residual|Analisis risiko · residual' },
-  { anchor: 'xk', background: '#a1a1aa', color: '#14181c', label: 'Review|Kajian' },
+  { anchor: 'xi', color: 'var(--sec-grey)', label: 'Risk identification|Identifikasi risiko' },
+  { anchor: 'xa', color: 'var(--sec-teal)', label: 'Risk analysis · inherent|Analisis risiko · inheren' },
+  { anchor: 'xo', color: 'var(--sec-indigo)', label: 'Risk owner|Pemilik risiko' },
+  { anchor: 'xe', color: 'var(--sec-purple)', label: 'Evaluation & treatment plan|Evaluasi & rencana penanganan' },
+  { anchor: 'xr', color: 'var(--sec-blue)', label: 'Risk analysis · residual|Analisis risiko · residual' },
+  { anchor: 'xk', color: 'var(--sec-pink)', label: 'Review|Kajian' },
 ]

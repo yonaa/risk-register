@@ -20,15 +20,15 @@ const isRated = computed(() => {
 <template>
   <div class="res">
     <div class="card">
-      <h2><span class="text-[var(--pink)]">{{ translate('autoRes') }}</span></h2>
+      <h2><span class="text-pri">{{ translate('autoRes') }}</span></h2>
 
       <div
         v-if="isRated"
         class="flex gap-[14px] items-center mb-[14px]"
       >
         <div
-          class="big py-[14px] px-[16px]"
-          :style="{ border: '1px solid ' + inherentLevelColor, background: inherentLevelColor + '26' }"
+          class="big scb py-[14px] px-[16px]"
+          :style="{ '--c': inherentLevelColor }"
         >
           {{ inherentScore(risk) }}
         </div>

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { editRisk, isExcelLayout, isNavHidden, logAudit, registerState, toast, toTsv, viewState } from '@/entities/risk'
+import { editRisk, isFormOnPage, setInterfaceMode, isNavHidden, logAudit, registerState, toast, toTsv, viewState } from '@/entities/risk'
 import { resetDemoState } from '../demo-state'
 
 describe('audit, toasts and navigation helpers', () => {
@@ -29,15 +29,23 @@ describe('audit, toasts and navigation helpers', () => {
     expect(toTsv(['a', 'b'], [['x\ty', null]])).toBe('a\tb\nx y\t')
   })
 
-  it('opens the Excel form for a risk in the default layout', () => {
+  it('opens a risk on the form page by default and in a popup in the excel layout', () => {
     const riskCode = registerState.risks[0].code
 
-    expect(isExcelLayout()).toBe(true)
-    expect(isNavHidden('input')).toBe(true)
+    setInterfaceMode('complete')
+    expect(isFormOnPage()).toBe(true)
+    expect(isNavHidden('input')).toBe(false)
 
     editRisk(riskCode)
 
     expect(viewState.editCode).toBe(riskCode)
     expect(viewState.excelForm).toMatchObject({ code: riskCode, nw: 0 })
+
+    registerState.form = 'excel'
+    expect(isFormOnPage()).toBe(false)
+    expect(isNavHidden('input')).toBe(true)
+
+    setInterfaceMode('simple')
+    expect(isFormOnPage()).toBe(true)
   })
 })

@@ -10,7 +10,7 @@ A risk register for a mid-size company: record what could go wrong, score it, ag
 
 ## What you can do
 
-- **Register a risk** in 4 short steps, or in one full form (switch Simple / Complete at the top).
+- **Register a risk** on a page with 4 short steps, or 8 full steps (switch Simple / Complete at the top).
 - **See the level** from likelihood and impact on a 5×5 map, before and after action. Money impact is compared with the company's tolerance limit (BTR: 4% of revenue).
 - **Plan actions** month by month and mark what is done.
 - **Follow warning signs (KRI)** against two limits; crossing the second one asks for an extra action.

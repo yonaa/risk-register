@@ -82,6 +82,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--pri-t)}
 .steps .done .no{border-color:var(--pri);color:var(--pink)}
 .steps small{display:block;color:var(--dim);font-size:11px}
 .wz{display:grid;grid-template-columns:250px minmax(0,1fr) 320px;gap:16px;align-items:start}
+.wzb{display:grid;gap:16px;min-width:0}.wzb>.card{margin:0}
+.wzs{display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px 16px;margin:0}.wzs dt{color:var(--dim)}.wzs dd{margin:0}
 .lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .lv button{background:var(--el2);border:1px solid var(--bd);padding:8px;text-align:left;cursor:pointer;font-size:12px;min-height:44px}
 .lv button.on{border-color:var(--pri);color:var(--pink);background:var(--pri-t)}
@@ -141,7 +143,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--pri-t)}
 .mx.arw{position:relative}.mx>.c.tg{outline:1px dashed var(--mut);outline-offset:-3px}.mx .mk{font-size:11px;padding:0 5px;border:1px solid currentColor;border-radius:var(--r-chart);background:var(--el)}.mx .mk.mkI{border-style:dashed}.mx .mk.mkR{background:var(--el);box-shadow:inset 0 0 0 20px color-mix(in srgb,var(--lc) 18%,transparent)}.mx svg.ar{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .tg-key{outline:1px dashed var(--mut);outline-offset:-1px;padding:0 4px}
 details.navx>summary{cursor:pointer;list-style:none}details.navx>summary::-webkit-details-marker{display:none}details.navx>summary::after{content:' ▸'}details.navx[open]>summary::after{content:' ▾'}
-.sstep{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.sstep a{font-size:12px;padding:4px 10px;border:1px solid var(--bd);border-radius:var(--r-control);color:var(--mut);text-decoration:none}.sstep a.on{border-color:var(--pri);color:var(--ink)}
 details.adv{margin-top:12px;border-top:1px solid var(--bd);padding-top:8px}details.adv>summary{cursor:pointer;color:var(--pri);font-size:13px}
 .slist{list-style:none;margin:0;padding:0}.slist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);cursor:pointer}.slist li span.e{flex:1}
 abbr.ab{text-decoration:underline dotted;cursor:help}
@@ -151,3 +152,7 @@ abbr.ab{text-decoration:underline dotted;cursor:help}
 /* Risk library page + org unit function/sector selects */
 .ofn{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.ofn select{min-height:28px;padding:2px 6px;font-size:12px;max-width:220px}
 .lbe{border-top:1px solid var(--bd);padding:8px 0}.lbe>summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lbe>summary>span:first-child{flex:1 1 260px}
+/* form page: uses the full width on large screens */
+@media(min-width:1500px){main:has(>.wz){max-width:none}.wz{grid-template-columns:300px minmax(0,1fr) 400px;gap:24px}}
+@media(max-width:600px){.wzs{grid-template-columns:1fr;gap:2px}.wzs dd{margin-bottom:10px}}
+@media(max-width:860px){.wz>.steps{display:grid;grid-template-columns:1fr 1fr}}

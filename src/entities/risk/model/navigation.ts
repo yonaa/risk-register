@@ -12,10 +12,18 @@ export const NAVIGATION: [string, [string, string][]][] = [
   ['conf', [['org', 'building-2'], ['criteria', 'sliders-horizontal'], ['btr', 'landmark'], ['controls', 'library'], ['library', 'book-open'], ['users', 'users'], ['audit', 'history'], ['io', 'arrow-left-right']]],
 ]
 
-/** Input form layout: Excel popup (default) or the previous register popup + 8-step wizard. Per browser (registerState.form). */
-export const isExcelLayout = () => registerState.form !== 'wizard'
+/**
+ * Risk form layout, per browser (registerState.form): a full page with steps (default),
+ * 'excel' = one popup with all sections, 'wizard' = quick register popup first, then the page.
+ */
+export const isExcelLayout = () => registerState.form === 'excel'
 
-export const isNavHidden = (page: string) => page === 'input' && (!hasPermission('new') || isExcelLayout())
+export const isQuickRegisterLayout = () => registerState.form === 'wizard'
+
+/** Simple mode always uses the page. */
+export const isFormOnPage = () => isSimpleMode() || !isExcelLayout()
+
+export const isNavHidden = (page: string) => page === 'input' && (!hasPermission('new') || !isFormOnPage())
 
 export const navigateTo = (page: string) => router.push('/' + page)
 
@@ -29,13 +37,14 @@ export function openRisk(riskCode: string) {
   toast((registerState.lang === 'id' ? 'Risiko entitas lain, hanya baca: ' : 'Other entity risk, read only: ') + riskCode)
 }
 
-/** Open the risk form (Excel popup, or the Assess wizard in the previous layout); in the wizard a freshly registered risk (P1, no actions) starts at step 3. */
+/** Open the risk form (page or popup); on the page a freshly registered risk (P1, no actions) starts at step 3. */
 export function editRisk(riskCode: string) {
   viewState.editCode = riskCode
   viewState.error = ''
 
-  if (isExcelLayout() || isSimpleMode()) {
-    viewState.excelForm = { code: riskCode, nw: 0, no: null, ask: 0, err: null }
+  viewState.excelForm = { code: riskCode, nw: 0, no: null, ask: 0, err: null }
+
+  if (!isFormOnPage()) {
     return
   }
 

@@ -1,93 +1,137 @@
 <script setup lang="ts">
 /**
- * Assess: 8-step wizard for one risk (identify → treatment → residual) with a live result panel.
- * Only used when the input form is set to the previous layout (registerState.form = 'wizard');
- * the default is the full popup (RiskExcelDialog).
+ * Risk form page: steps on the left, the open step in the middle, the live result on the right.
+ * Complete mode has 8 steps, Simple mode 4. A new risk (viewState.excelForm.nw) is a draft from
+ * the start; Cancel removes it, leaving the page keeps it unless nothing was typed.
  */
-import { computed, watchEffect } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, nextTick, onBeforeUnmount, ref, watchEffect } from 'vue'
+import { onBeforeRouteLeave, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import {
   useRiskStore,
   translate,
+  pickLanguage,
   localize,
   treatmentTerm,
   unitName,
   currentUser,
   roleName,
-  logAudit,
-  toast,
   hasPermission,
   currentRisk,
+  isSimpleMode,
+  setInterfaceMode,
   StatusBadge,
 } from '@/entities/risk'
-import { openRegister, RiskForm, ResultPanel } from '@/features/risk-form'
-import { AppButton, Icon, Hint } from '@/shared/ui'
+import {
+  addRisk,
+  leaveExcelForm,
+  discardExcelForm,
+  saveExcelForm,
+  RiskForm,
+  RiskExtraFields,
+  InitialStatusFields,
+  ResultPanel,
+  SimpleForm,
+  SIMPLE_STEPS,
+  FormErrors,
+  DiscardBar,
+} from '@/features/risk-form'
+import { AppButton, Icon } from '@/shared/ui'
+import StepSummary from './StepSummary.vue'
 
 const router = useRouter()
 
 const riskStore = useRiskStore()
 const { registerState, viewState } = storeToRefs(riskStore)
 
-/** [title, description] i18n keys per wizard step. */
-const STEPS = [
-  ['s1', 's1d'],
-  ['s2', 's2d'],
-  ['s3', 's3d'],
-  ['s4', 's4d'],
-  ['s5', 's5d'],
-  ['s6', 's6d'],
-  ['s7', 's7d'],
-  ['s8', 's8d'],
+const FULL_STEP_KEYS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']
+
+const SIMPLE_STEP_NOTES = [
+  'Objective, event & cause|Sasaran, kejadian & penyebab',
+  'Level shows by itself|Tingkat muncul otomatis',
+  'Owner & actions|Pemilik & tindakan',
+  'Check, then submit|Periksa, lalu ajukan',
 ]
 
-const LAST_STEP = STEPS.length - 1
-
-/** No risk picked: take the first Draft (or first risk); no risks at all → register popup. */
+/** Opened without a risk: take the first Draft (or first risk); no risks at all: back to the register. */
 watchEffect(() => {
-  if (currentRisk()) {
-    return
-  }
-
   const risks = registerState.value.risks
 
   if (!risks.length) {
-    openRegister()
     router.replace('/register')
-
     return
   }
 
-  const firstDraft = risks.find((risk: any) => risk.st === 'Draft')
+  if (!currentRisk()) {
+    viewState.value.editCode = (risks.find((candidate: any) => candidate.st === 'Draft') || risks[0]).code
+  }
 
-  viewState.value.editCode = (firstDraft || risks[0]).code
+  if (viewState.value.excelForm?.code !== viewState.value.editCode) {
+    viewState.value.excelForm = { code: viewState.value.editCode, nw: 0, no: null, ask: 0, err: null }
+  }
+})
+
+onBeforeRouteLeave(() => {
+  leaveExcelForm()
+})
+
+onBeforeUnmount(() => {
+  viewState.value.excelForm = null
 })
 
 const risk = computed(() => currentRisk())
-const isIndonesian = computed(() => registerState.value.lang === 'id')
+const form = computed(() => viewState.value.excelForm || ({} as any))
+const isSimple = computed(() => isSimpleMode())
 const canEdit = computed(() => hasPermission('risk', viewState.value.editCode))
-const canSubmit = computed(() => (risk.value.st === 'Draft' || risk.value.st === 'Returned') && canEdit.value)
+const canSubmit = computed(() => risk.value.st === 'Draft' || risk.value.st === 'Returned')
 
-const stepName = (stepIndex: number) => (stepIndex === 6 ? treatmentTerm() : translate(STEPS[stepIndex][0]))
+const steps = computed(() => (isSimple.value
+  ? SIMPLE_STEPS.map((title, index) => ({ title: pickLanguage(title), note: pickLanguage(SIMPLE_STEP_NOTES[index]) }))
+  : FULL_STEP_KEYS.map((key, index) => ({ title: index === 6 ? treatmentTerm() : translate(key), note: translate(key + 'd') }))))
+
+const step = computed(() => (isSimple.value ? form.value.st || 0 : viewState.value.step))
+const lastStep = computed(() => steps.value.length - 1)
+
+const errorBox = ref<HTMLElement>()
 
 function goToStep(stepIndex: number) {
-  viewState.value.step = stepIndex
+  if (isSimple.value) {
+    form.value.st = stepIndex
+  } else {
+    viewState.value.step = stepIndex
+  }
+
   viewState.value.error = ''
   scrollTo(0, 0)
 }
 
 function pickRisk(event: Event) {
-  viewState.value.editCode = (event.target as HTMLSelectElement).value
+  const code = (event.target as HTMLSelectElement).value
+
+  leaveExcelForm()
+  viewState.value.editCode = code
   viewState.value.error = ''
 }
 
-function submitRisk() {
-  const submittedRisk = risk.value
+function cancel() {
+  if (form.value.nw) {
+    form.value.ask = 1
+    scrollTo(0, 0)
+    return
+  }
 
-  submittedRisk.st = 'Submitted'
-  logAudit('Submit', submittedRisk.code)
-  toast(submittedRisk.code + ' → ' + translate('Submitted'))
-  router.push('/approval')
+  router.push('/detail/' + encodeURIComponent(risk.value.code))
+}
+
+function discard() {
+  discardExcelForm()
+  router.push('/register')
+}
+
+function save(isSubmit: boolean) {
+  if (!saveExcelForm(isSubmit)) {
+    nextTick(() => errorBox.value?.scrollIntoView({ block: 'center' }))
+  }
 }
 </script>
 
@@ -95,98 +139,195 @@ function submitRisk() {
   <template v-if="risk">
     <div class="top">
       <div>
-        <h1>{{ translate('input') }} · {{ risk.code }} <StatusBadge :status="risk.st" /></h1>
+        <h1>{{ form.nw ? translate('addRisk') : translate('input') }} · {{ risk.code }} <StatusBadge :status="risk.st" /></h1>
         <p class="sub">
-          {{ localize(risk.ev) || '—' }} · {{ unitName(risk.u) }} · {{ risk.owner || '' }} · {{ localize(risk.pos) }}
+          {{ [localize(risk.ev) || pickLanguage('New risk|Risiko baru'), unitName(risk.u), risk.owner, localize(risk.pos)].filter(Boolean).join(' · ') }}
         </p>
       </div>
 
-      <label class="f m-0 flex-[0_1_260px]">
-        <span>{{ translate('code') }}</span>
+      <template v-if="!isSimple && !form.nw">
+        <label class="f m-0 flex-[0_1_260px]">
+          <span>{{ translate('code') }}</span>
 
-        <select
-          :value="risk.code"
-          @change="pickRisk"
-        >
-          <option
-            v-for="riskOption in registerState.risks"
-            :key="riskOption.code"
-            :value="riskOption.code"
+          <select
+            :value="risk.code"
+            @change="pickRisk"
           >
-            {{ riskOption.code + ' · ' + localize(riskOption.ev).slice(0, 40) }}
-          </option>
-        </select>
-      </label>
+            <option
+              v-for="riskOption in registerState.risks"
+              :key="riskOption.code"
+              :value="riskOption.code"
+            >
+              {{ riskOption.code + ' · ' + localize(riskOption.ev).slice(0, 40) }}
+            </option>
+          </select>
+        </label>
 
-      <AppButton
-        v-if="hasPermission('new')"
-        variant="primary"
-        @click="openRegister()"
-      >
-        <Icon name="plus" />{{ translate('addRisk') }}
-      </AppButton>
+        <AppButton
+          v-if="hasPermission('new')"
+          variant="primary"
+          @click="addRisk()"
+        >
+          <Icon name="plus" />{{ translate('addRisk') }}
+        </AppButton>
+      </template>
     </div>
 
-    <Hint hint-key="wz">
-      {{ isIndonesian
-        ? 'Isi berurutan seperti kolom daftar risiko. Skor, warna, dan nilai bersih muncul otomatis setelah P dan I.'
-        : 'Fill in order, like the register columns. Score, colour and net value appear automatically after P and I.' }}
-    </Hint>
+    <DiscardBar
+      v-if="form.ask"
+      class="mb-[14px]"
+      :message="pickLanguage('Discard this new risk? Everything in the form is removed.|Buang risiko baru ini? Semua isian di form dihapus.')"
+      @keep="form.ask = 0"
+      @discard="discard()"
+    />
+
+    <div ref="errorBox">
+      <FormErrors
+        v-if="form.err"
+        class="mb-[14px]"
+        :errors="form.err"
+      />
+    </div>
 
     <div
       v-if="!canEdit"
-      class="alert w"
+      class="alert w mb-[14px]"
     >
       <Icon name="lock" /> {{ translate('roView', { u: currentUser().n, r: roleName(currentUser().r) }) }}
     </div>
 
     <div class="wz">
-      <div class="steps">
+      <div
+        class="steps"
+        role="group"
+        :aria-label="pickLanguage('Steps|Langkah')"
+      >
         <button
-          v-for="(step, stepIndex) in STEPS"
+          v-for="(formStep, stepIndex) in steps"
           :key="stepIndex"
-          :class="{ on: stepIndex === viewState.step, done: stepIndex < viewState.step }"
+          type="button"
+          :class="{ on: stepIndex === step, done: stepIndex < step }"
+          :aria-current="stepIndex === step ? 'step' : undefined"
           @click="goToStep(stepIndex)"
         >
-          <span class="no">{{ stepIndex < viewState.step ? '✓' : stepIndex + 1 }}</span>
-          <span>{{ stepName(stepIndex) }}<small>{{ translate(step[1]) }}</small></span>
+          <span class="no">{{ stepIndex < step ? '✓' : stepIndex + 1 }}</span>
+          <span>{{ formStep.title }}<small>{{ formStep.note }}</small></span>
         </button>
+
+        <a
+          v-if="isSimple"
+          href="javascript:void 0"
+          class="sm block p-[16px]"
+          @click="setInterfaceMode('complete')"
+        >{{ pickLanguage('All fields (Complete mode)|Semua isian (mode Lengkap)') }} →</a>
       </div>
 
-      <div>
-        <RiskForm :steps="[viewState.step]" />
+      <SimpleForm
+        v-if="isSimple"
+        :risk="risk"
+        :step="step"
+      />
 
-        <div class="foot">
-          <span class="dim sm">{{ translate('autosaved') }}</span>
+      <div
+        v-else
+        class="wzb"
+      >
+        <StepSummary
+          v-if="step === 4"
+          :risk="risk"
+        />
 
-          <AppButton
-            v-if="viewState.step"
-            @click="goToStep(viewState.step - 1)"
+        <RiskForm :steps="[step]" />
+
+        <template v-if="step === 0">
+          <div class="card">
+            <h2>{{ translate('owner') }}</h2>
+            <RiskExtraFields
+              :risk="risk"
+              part="owner"
+            />
+          </div>
+          <div class="card">
+            <h2>{{ translate('status') }}</h2>
+            <RiskExtraFields
+              :risk="risk"
+              part="status"
+            />
+          </div>
+        </template>
+
+        <div
+          v-else-if="step === 4"
+          class="card"
+        >
+          <fieldset
+            :disabled="!canEdit"
+            class="contents"
           >
-            ← {{ stepName(viewState.step - 1) }}
-          </AppButton>
+            <InitialStatusFields :risk="risk" />
+          </fieldset>
+        </div>
 
-          <AppButton
-            v-if="viewState.step < LAST_STEP"
-            variant="primary"
-            @click="goToStep(viewState.step + 1)"
-          >
-            {{ stepName(viewState.step + 1) }} →
-          </AppButton>
+        <div
+          v-else-if="step === 6"
+          class="card"
+        >
+          <RiskExtraFields
+            :risk="risk"
+            part="done"
+          />
+        </div>
 
-          <AppButton
-            v-else
-            variant="primary"
-            :disabled="!canSubmit"
-            :title="canEdit ? undefined : translate('noPerm')"
-            @click="submitRisk"
-          >
-            {{ translate('submit') }}
-          </AppButton>
+        <div
+          v-else-if="step === 7"
+          class="card"
+        >
+          <h2>{{ pickLanguage('Review|Kajian') }}</h2>
+          <RiskExtraFields
+            :risk="risk"
+            part="review"
+          />
         </div>
       </div>
 
       <ResultPanel :risk="risk" />
+    </div>
+
+    <div class="foot">
+      <AppButton
+        v-if="step"
+        @click="goToStep(step - 1)"
+      >
+        ← {{ steps[step - 1].title }}
+      </AppButton>
+
+      <span class="dim sm">{{ translate('autosaved') }}</span>
+
+      <AppButton @click="cancel()">
+        {{ form.nw ? translate('cancel') : translate('close') }}
+      </AppButton>
+
+      <AppButton
+        v-if="canEdit"
+        @click="save(false)"
+      >
+        <Icon name="save" />{{ translate('regSave') }}
+      </AppButton>
+
+      <AppButton
+        v-if="step < lastStep"
+        variant="primary"
+        @click="goToStep(step + 1)"
+      >
+        {{ steps[step + 1].title }} →
+      </AppButton>
+      <AppButton
+        v-else-if="canEdit && canSubmit"
+        variant="primary"
+        @click="save(true)"
+      >
+        {{ translate('submit') }}
+      </AppButton>
     </div>
   </template>
 </template>

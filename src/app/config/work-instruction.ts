@@ -22,8 +22,8 @@ export const WORK_INSTRUCTIONS: [string, string, string][] = [
   ],
   [
     'register',
-    'Click Register risk. One empty form opens with the 6 coloured sections; Automatic result shows score and level as you type.',
-    'Klik Daftarkan risiko. Satu form kosong terbuka dengan 6 bagian berwarna; Hasil otomatis menampilkan skor dan level saat Anda mengisi.',
+    'Click Register risk. An empty form opens as a page with 8 steps on the left; Automatic result shows score and level as you type.',
+    'Klik Daftarkan risiko. Form kosong terbuka sebagai halaman dengan 8 langkah di kiri; Hasil otomatis menampilkan skor dan level saat Anda mengisi.',
   ],
   [
     'register',
@@ -80,8 +80,8 @@ export const SIMPLE_WORK_INSTRUCTIONS: [string, string, string][] = [
   ],
   [
     'register',
-    'Register risk opens 4 short steps: 1 What is the risk? 2 How likely & how big? 3 Who owns it & what is done? 4 Summary. Advanced detail in each step holds the full fields.',
-    'Daftarkan risiko membuka 4 langkah singkat: 1 Apa risikonya? 2 Seberapa mungkin & seberapa besar? 3 Siapa pemiliknya & apa tindakannya? 4 Ringkasan. Detail lanjutan di tiap langkah berisi isian lengkap.',
+    'Register risk opens a page with 4 short steps: 1 What is the risk? 2 How likely & how big? 3 Who owns it & what is done? 4 Summary. Advanced detail in each step holds the full fields.',
+    'Daftarkan risiko membuka halaman dengan 4 langkah singkat: 1 Apa risikonya? 2 Seberapa mungkin & seberapa besar? 3 Siapa pemiliknya & apa tindakannya? 4 Ringkasan. Detail lanjutan di tiap langkah berisi isian lengkap.',
   ],
   [
     'register',

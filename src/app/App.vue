@@ -6,9 +6,9 @@
 import { computed, defineAsyncComponent, onMounted, watch, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
-import { useRiskStore, translate, isNavHidden, logAudit, syncSharedConfig, isSimpleMode, interfaceMode } from '@/entities/risk'
+import { useRiskStore, translate, isNavHidden, logAudit, syncSharedConfig, isFormOnPage, isSimpleMode, interfaceMode } from '@/entities/risk'
 import { AppDialog } from '@/shared/ui'
-import { RegisterDialog, RiskExcelDialog, SimpleRiskDialog } from '@/features/risk-form'
+import { RegisterDialog, RiskExcelDialog } from '@/features/risk-form'
 import AppSidebar from './ui/AppSidebar.vue'
 import AppTopbar from './ui/AppTopbar.vue'
 
@@ -24,7 +24,10 @@ const route = useRoute()
 const router = useRouter()
 
 const pageName = computed(() => String(route.name || 'dashboard'))
-const navPage = computed(() => (pageName.value === 'detail' ? 'register' : pageName.value))
+/** The Simple menu has no form entry: the form belongs to the risk list there. */
+const navPage = computed(() => (
+  pageName.value === 'detail' || (pageName.value === 'input' && isSimpleMode()) ? 'register' : pageName.value
+))
 
 watchEffect(() => {
   document.documentElement.lang = registerState.value.lang
@@ -32,11 +35,13 @@ watchEffect(() => {
   document.documentElement.dataset.ux = interfaceMode.value
 })
 
-/** Read-only roles never see risk input. */
+/** Read-only roles never see risk input, except a risk opened from its own page (read only). */
 watch(
-  [pageName, () => registerState.value.actas],
+  [pageName, () => registerState.value.actas, interfaceMode],
   () => {
-    if (isNavHidden(pageName.value)) {
+    const isReadingRisk = isFormOnPage() && viewState.value.excelForm
+
+    if (isNavHidden(pageName.value) && !isReadingRisk) {
       router.replace('/register')
     }
   },
@@ -82,10 +87,7 @@ onMounted(() => {
   </div>
 
   <RegisterDialog v-if="viewState.registerDraft" />
-  <template v-if="viewState.excelForm">
-    <SimpleRiskDialog v-if="isSimpleMode()" />
-    <RiskExcelDialog v-else />
-  </template>
+  <RiskExcelDialog v-if="viewState.excelForm && !isFormOnPage()" />
   <ResetDemoDialog v-if="viewState.resetOpen" />
 
   <AppDialog

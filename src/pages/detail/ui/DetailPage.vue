@@ -18,7 +18,7 @@ import {
   treatmentTerm,
   hasPermission,
   editRisk,
-  isExcelLayout,
+  isQuickRegisterLayout,
   ScoreBadge,
   LevelBadge,
   riskAppetite,
@@ -46,7 +46,7 @@ const risk = computed(() => registerState.value.risks.find(
 ))
 
 const editButtonLabel = computed(() => {
-  if (!isExcelLayout()) {
+  if (isQuickRegisterLayout()) {
     return translate('editW')
   }
 

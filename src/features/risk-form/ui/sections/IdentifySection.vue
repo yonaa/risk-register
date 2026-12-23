@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Step 1: unit, type, objective and owner of the current risk. */
+/** Step 1: unit, type and objective of the current risk. */
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRiskStore, translate, localize, objectiveById, riskUnits, groupLibraryItems, applyLibraryPick, currentRisk, logAudit } from '@/entities/risk'
@@ -124,26 +124,5 @@ function setObjectiveName(event: Event) {
         {{ isMeasurable ? translate('measOk') : translate('measurable') }}
       </div>
     </template>
-
-    <div
-      v-if="!inExcelForm"
-      class="row"
-    >
-      <label class="f">
-        <span>{{ translate('owner') }}</span>
-        <input
-          :value="risk.owner || ''"
-          @change="setRiskField(risk, 'owner', $event)"
-        >
-      </label>
-
-      <label class="f">
-        <span>{{ translate('ownerPos') }}</span>
-        <input
-          :value="localize(risk.pos)"
-          @change="setRiskField(risk, 'pos', $event)"
-        >
-      </label>
-    </div>
   </div>
 </template>

@@ -1,14 +1,13 @@
 /**
- * Excel-layout risk form (the default input layout): one popup whose sections follow the
- * Excel register. State lives in viewState.excelForm. registerState.form = 'wizard' brings back
- * the register popup + 8-step Assess wizard (switch under Risk criteria › Advanced).
+ * State and rules of the open risk form (viewState.excelForm), shared by the form page (default)
+ * and the one-popup layout (switch under Risk criteria › Advanced).
  */
-import { registerState, viewState, translate, localize, objectiveById, isAboveAppetite, hasPermission, toast, logAudit, probabilityMidpoint, rupiahMidpoint, currentRisk, isExcelLayout, isSimpleMode, createRisk, causeList, emptyKri } from '@/entities/risk'
+import { registerState, viewState, translate, pickLanguage, localize, objectiveById, isAboveAppetite, hasPermission, toast, logAudit, probabilityMidpoint, rupiahMidpoint, currentRisk, isQuickRegisterLayout, isSimpleMode, isFormOnPage, createRisk, causeList, emptyKri } from '@/entities/risk'
 import { router } from '@/shared/lib'
 import { openRegister, createRegisterDraft, nextRiskCode, findOrCreateObjective, requiredMessage } from './register'
 
-/** "+ Register risk" buttons: Excel popup (Simple mode: its 4-step version), or the quick register popup in the previous layout. */
-export const addRisk = () => (isExcelLayout() || isSimpleMode() ? openExcelForm() : openRegister())
+/** "+ Register risk" buttons: the form with an empty draft, or the quick register popup in that layout. */
+export const addRisk = () => (isQuickRegisterLayout() && !isSimpleMode() ? openRegister() : openExcelForm())
 
 /**
  * New risk: creates an empty Draft right away so the whole form edits a real risk; Cancel removes it again.
@@ -19,6 +18,8 @@ export function openExcelForm() {
     toast(translate('noPerm'))
     return
   }
+
+  leaveExcelForm()
 
   const draft = createRegisterDraft()
   const code = nextRiskCode(draft.u)
@@ -32,7 +33,12 @@ export function openExcelForm() {
   viewState.editCode = code
   viewState.error = ''
   viewState.excelForm = { code, nw: 1, no: isNew ? objective.id : null, ask: 0, err: null }
-  logAudit('Open Excel form', code)
+  viewState.step = 0
+  logAudit('Open risk form', code)
+
+  if (isFormOnPage()) {
+    router.push('/input')
+  }
 }
 
 /** Remove the unsaved new Draft (and its objective if nothing else uses it). */
@@ -48,6 +54,24 @@ export function discardExcelForm() {
   }
 
   logAudit('Discard new risk', form.code)
+  viewState.excelForm = null
+}
+
+/** Leaving the form page: an untouched new draft is removed, one with content stays as a draft. */
+export function leaveExcelForm() {
+  const form = viewState.excelForm
+  const risk = form && registerState.risks.find((candidate: any) => candidate.code === form.code)
+
+  if (form?.nw && risk) {
+    const hasContent = localize(risk.ev).trim() || causeList(risk).length || localize(objectiveById(risk.o)?.n).trim()
+
+    if (!hasContent) {
+      return discardExcelForm()
+    }
+
+    toast(pickLanguage(`${risk.code} kept as a draft|${risk.code} disimpan sebagai draf`))
+  }
+
   viewState.excelForm = null
 }
 

@@ -1,6 +1,8 @@
 # Risk Register
 
-**Open demo:** https://yonaa.github.io/risk-register/
+Introduction: https://yonaa.github.io/risk-register/
+
+Demo: https://yonaa.github.io/risk-register/demo/
 
 A risk register for a mid-size company: record what could go wrong, score it, agree what to do, and watch the warning signs every month. In English and Indonesian, dark and light.
 

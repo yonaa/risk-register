@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host --port 5190",
-    "build": "vue-tsc -b && vite build",
+    "build": "vue-tsc -b && vite build && cp -R intro/. dist/",
     "build:single": "vue-tsc -b && vite build --mode single",
     "preview": "vite preview --host",
     "check": "bun scripts/check.mjs",

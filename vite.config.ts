@@ -8,5 +8,5 @@ export default defineConfig(({ mode }) => ({
   base: './',   // relative paths so the build works on GitHub Pages under /risk-management/
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: mode === 'single' ? [vue(), viteSingleFile()] : [vue()],
-  build: mode === 'single' ? { outDir: 'dist-single' } : {},
+  build: mode === 'single' ? { outDir: 'dist-single' } : { outDir: 'dist/demo' },
 }))

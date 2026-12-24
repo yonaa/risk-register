@@ -33,7 +33,7 @@ strategy:'Strategy|Strategi',action:'Action|Aksi',cost:'Cost (Rp)|Biaya (Rp)',st
 targetMet:'Residual is within appetite.|Residual sudah dalam selera risiko.',targetMiss:'Residual still above appetite: add or strengthen actions.|Residual masih di atas selera: tambah atau perkuat aksi.',
 reduction:'Score reduction|Penurunan skor',plan:'Plan|Rencana',real:'Realised|Realisasi',progress:'Progress|Progres',late:'late|terlambat',
 trSub:'Click a month to mark plan, click again for realised.|Klik bulan untuk rencana, klik lagi untuk realisasi.',
-legendMo:'grey = planned · teal = realised · red outline = planned, past period, not realised|abu = rencana · teal = realisasi · garis merah = rencana lewat periode, belum realisasi',
+legendMo:'grey = planned · orange = realised · red outline = planned, past period, not realised|abu = rencana · oranye = realisasi · garis merah = rencana lewat periode, belum realisasi',
 period2:'Reporting period|Periode laporan',current:'Current|Terkini',kriSub:'Enter monthly values; status is calculated against the threshold.|Isi nilai bulanan; status dihitung terhadap ambang.',
 Normal:'Normal|Normal',Warning:'Warning|Peringatan',Breach:'Breach|Terlampaui',
 topSub:'Risks above appetite, highest score first. These need treatment and are reported to the board.|Risiko di atas selera, skor tertinggi dulu. Wajib ditangani dan dilaporkan ke direksi.',

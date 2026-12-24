@@ -1,18 +1,18 @@
 @tailwind base;
 @tailwind components;
 
-/* Tokens: black / white page, soft grey cards, one teal accent, radius tokens --r-*. Dark default, [data-mode=light] switch.
+/* Tokens: black / white page, soft grey cards, one orange accent, radius tokens --r-*. Dark default, [data-mode=light] switch.
    --pri: accent lines and text on plain surfaces. --pri-s: accent text on tinted surfaces. --pop: dialogs, drawers.
    --lv-*: risk level fills, --lv-*-t: the same level as readable text. */
 :root{--r-chart:5px;--r-cell:8px;--r-control:10px;--r-container:15px;--r-overlay:15px;--r-pill:30px;
 --bg:#000;--el:#1a1a1a;--el2:#292929;--pop:#1a1a1a;--acc:#5a5a5a;--bd:#292929;--bd2:#4a4a4a;--ink:#e5e5e5;--strong:#fff;--mut:#a3a3a3;--dim:#a3a3a3;--nsoft:rgba(255,255,255,.08);
---pri:#53a6a2;--pri-s:#7cc4c0;--pri-t:rgba(83,166,162,.2);--ok:#4cc061;--warn:#e3c02f;--err:#f28a84;
---lv-low:#4cc061;--lv-ltm:#a5d24a;--lv-med:#e3c02f;--lv-high:#f0913a;--lv-vh:#e8605a;
---lv-low-t:#4cc061;--lv-ltm-t:#a5d24a;--lv-med-t:#e3c02f;--lv-high-t:#f5a356;--lv-vh-t:#f28a84;
+--pri:#f58020;--pri-s:#ffab66;--pri-t:rgba(245,128,32,.2);--ok:#4cc061;--warn:#e3c02f;--err:#f7809a;
+--lv-low:#4cc061;--lv-ltm:#a5d24a;--lv-med:#e3c02f;--lv-high:#ee6a3c;--lv-vh:#dc3a68;
+--lv-low-t:#4cc061;--lv-ltm-t:#a5d24a;--lv-med-t:#e3c02f;--lv-high-t:#ff8a66;--lv-vh-t:#f7809a;
 --sec-grey:#9a9a9a;--sec-teal:#53a6a2;--sec-indigo:#9897f0;--sec-purple:#c88be6;--sec-blue:#6fb0f0;--sec-pink:#e58bb5;color-scheme:dark}
 [data-mode=light]{--bg:#fff;--el:#f5f5f5;--el2:#e9e9e9;--pop:#fff;--acc:#bdbdc0;--bd:#e0e0e0;--bd2:#c9c9cc;--ink:#1a1a1a;--strong:#000;--mut:#5a5a5a;--dim:#5a5a5a;--nsoft:rgba(0,0,0,.05);
---pri:#2b7b77;--pri-s:#1f625f;--pri-t:rgba(83,166,162,.18);--ok:#1a6b27;--warn:#6b5500;--err:#a82a24;
---lv-low-t:#1a6b27;--lv-ltm-t:#4a6200;--lv-med-t:#6b5500;--lv-high-t:#944600;--lv-vh-t:#a82a24;
+--pri:#a84b00;--pri-s:#8a3f00;--pri-t:rgba(245,128,32,.18);--ok:#1a6b27;--warn:#6b5500;--err:#a8123f;
+--lv-low-t:#1a6b27;--lv-ltm-t:#4a6200;--lv-med-t:#6b5500;--lv-high-t:#a03312;--lv-vh-t:#a8123f;
 --sec-grey:#616163;--sec-teal:#2b7b77;--sec-indigo:#4d4cb3;--sec-purple:#8441a5;--sec-blue:#0c5eb0;--sec-pink:#a83a74;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}

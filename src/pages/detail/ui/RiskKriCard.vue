@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /** KRI: the monitored indicator (kris[0]) with status, thresholds and trend; then every indicator when there are more. */
 import { computed } from 'vue'
-import { AbbreviationHint, translate, localize, pickLanguage, normalizeKri, kriStatus, STATUS_COLORS } from '@/entities/risk'
-import { Spark, NumberedList } from '@/shared/ui'
+import { registerState, MONTHS, AbbreviationHint, translate, localize, pickLanguage, normalizeKri, kriStatus, STATUS_COLORS } from '@/entities/risk'
+import { LimitChart, NumberedList } from '@/shared/ui'
 
 const props = defineProps<{ risk: any }>()
 
@@ -34,11 +34,19 @@ const currentValue = computed(() => (props.risk.kv.length ? props.risk.kv[props.
           :meaning="TOLERANCE_MEANING"
         /> {{ kri.t }} {{ localize(kri.u) }} · {{ translate('current') }}: {{ currentValue }}
       </p>
-      <Spark
+      <LimitChart
         v-if="risk.kv.length > 1"
+        :id="'detail-' + risk.code"
+        :label="localize(kri.n)"
         :values="risk.kv"
+        :months="(MONTHS as any)[registerState.lang]"
+        :unit="localize(kri.u)"
         :tolerance="kri.t"
         :appetite="kri.a"
+        :higher-is-better="kri.d === 'down'"
+        :language="registerState.lang"
+        :tolerance-name="pickLanguage('Tolerance|Toleransi')"
+        :appetite-name="pickLanguage('Appetite|Selera')"
       />
     </template>
     <p

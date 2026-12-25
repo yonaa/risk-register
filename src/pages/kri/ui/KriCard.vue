@@ -6,6 +6,7 @@ import {
   useRiskStore,
   translate,
   localize,
+  pickLanguage,
   MONTHS,
   kriRating,
   STATUS_COLORS,
@@ -17,7 +18,7 @@ import {
   RatingChip,
   AbbreviationHint,
 } from '@/entities/risk'
-import { AppButton, Spark } from '@/shared/ui'
+import { AppButton, LimitChart } from '@/shared/ui'
 import type { KriCardModel } from '../model/kri-card'
 
 const props = defineProps<{ card: KriCardModel }>()
@@ -106,10 +107,18 @@ function setKriField(fieldName: string, event: Event) {
       · MTH {{ card.comparator }} {{ card.kri.b[3] }}
       · H {{ highComparator }} {{ card.kri.b[3] }}
     </div>
-    <Spark
+    <LimitChart
+      :id="'kri-' + card.risk.code"
+      :label="localize(card.kri.n)"
       :values="card.risk.kv"
+      :months="monthNames"
+      :unit="card.unitLabel"
       :tolerance="card.kri.t"
       :appetite="card.kri.a"
+      :higher-is-better="card.kri.d === 'down'"
+      :language="registerState.lang"
+      :tolerance-name="pickLanguage('Tolerance|Toleransi')"
+      :appetite-name="pickLanguage('Appetite|Selera')"
     />
     <div class="mo grid-cols-6">
       <label

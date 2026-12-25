@@ -213,3 +213,7 @@ abbr.ab{text-decoration:underline dotted;cursor:help}
 @media(max-width:600px){.wzs{grid-template-columns:1fr;gap:2px}.wzs dd{margin-bottom:10px}}
 @media(max-width:860px){.wz>.steps{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.mx .mk{min-width:min-content;padding:0 2px;font-weight:600;text-align:center;line-height:16px;position:relative;z-index:1}}
+/* rows open with Enter too */
+tr.click:focus-visible,.slist li:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}.drawer:focus{outline:0}
+/* phone: short menu, so the page itself starts on the first screen */
+@media(max-width:860px){.ent{display:none}.me{display:flex;align-items:center;gap:8px;margin-top:0;padding:8px 14px}.me label{margin:0;flex:none}.me select{flex:1;min-width:0}.me .btn{width:auto;flex:none;margin:0}}

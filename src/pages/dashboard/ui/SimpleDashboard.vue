@@ -98,6 +98,8 @@ function inherentCellRisks(probability: number, impact: number) {
           v-for="risk in aboveAppetiteRisks.slice(0, LIST_LIMIT)"
           :key="risk.code"
           @click="openRisk(risk.code)"
+          tabindex="0"
+          @keydown.enter.self="openRisk(risk.code)"
         >
           <span class="code">{{ risk.code }}</span>
           <span class="e">{{ localize(risk.ev) }}</span>

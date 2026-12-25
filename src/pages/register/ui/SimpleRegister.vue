@@ -75,6 +75,8 @@ const risks = computed(() => filteredRisks())
             :key="risk.code"
             class="click"
             @click="openRisk(risk.code)"
+            tabindex="0"
+            @keydown.enter.self="openRisk(risk.code)"
           >
             <td class="code">{{ risk.code }}</td>
             <td>{{ localize(risk.ev) }}</td>

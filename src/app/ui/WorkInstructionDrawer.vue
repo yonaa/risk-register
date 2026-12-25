@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Step-by-step work instruction drawer for training and assessors. */
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { AppButton } from '@/shared/ui'
 import { useRiskStore, translate, isSimpleMode } from '@/entities/risk'
@@ -10,6 +10,11 @@ const riskStore = useRiskStore()
 const { registerState, viewState } = storeToRefs(riskStore)
 
 const steps = computed(() => (isSimpleMode() ? SIMPLE_WORK_INSTRUCTIONS : WORK_INSTRUCTIONS))
+
+const drawer = ref<HTMLElement>()
+
+// focus inside, so Esc closes it straight away
+onMounted(() => drawer.value?.focus())
 
 function closeDrawer() {
   viewState.value.workInstructionOpen = false
@@ -23,7 +28,9 @@ function closeDrawer() {
   ></div>
 
   <div
+    ref="drawer"
     class="drawer"
+    tabindex="-1"
     role="dialog"
     :aria-label="translate('wi')"
     @keydown.esc="closeDrawer"

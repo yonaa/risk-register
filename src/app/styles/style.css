@@ -217,3 +217,5 @@ abbr.ab{text-decoration:underline dotted;cursor:help}
 tr.click:focus-visible,.slist li:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}.drawer:focus{outline:0}
 /* phone: short menu, so the page itself starts on the first screen */
 @media(max-width:860px){.ent{display:none}.me{display:flex;align-items:center;gap:8px;margin-top:0;padding:8px 14px}.me label{margin:0;flex:none}.me select{flex:1;min-width:0}.me .btn{width:auto;flex:none;margin:0}}
+/* phone: 16px fields, so iPhones do not zoom in while typing */
+@media(max-width:860px){select,input,textarea{font-size:16px}}

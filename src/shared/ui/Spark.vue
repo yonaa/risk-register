@@ -27,6 +27,6 @@ const geometry = computed(() => {
   <svg class="spark" :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" preserveAspectRatio="none">
     <line x1="0" :x2="WIDTH" :y1="geometry.toleranceY" :y2="geometry.toleranceY" stroke="var(--err)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
     <line v-if="geometry.appetiteY != null" x1="0" :x2="WIDTH" :y1="geometry.appetiteY" :y2="geometry.appetiteY" stroke="var(--warn)" stroke-dasharray="2 4" vector-effect="non-scaling-stroke" />
-    <polyline fill="none" stroke="var(--pri)" stroke-width="2" vector-effect="non-scaling-stroke" :points="geometry.points" />
+    <polyline fill="none" stroke="var(--pri-g)" stroke-width="2" vector-effect="non-scaling-stroke" :points="geometry.points" />
   </svg>
 </template>
